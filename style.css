@@ -1,0 +1,120 @@
+/* GROWN HOUSE STUDIOS */
+/* Main stylesheet */
+
+/* 1. General settings */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #080808;
+    color: #f5f5f0;
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+}
+
+/* 2. Main layout */
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 40px 7%;
+}
+
+/* 3. Header */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.established {
+    font-size: 11px;
+    color: #777;
+    letter-spacing: 2px;
+}
+
+/* 4. Main content */
+
+main {
+    max-width: 850px;
+    margin: auto 0;
+    padding: 100px 0;
+}
+
+.tagline {
+    color: #888;
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+}
+
+h1 {
+    font-size: clamp(48px, 9vw, 110px);
+    line-height: 0.95;
+    letter-spacing: -5px;
+    font-weight: 700;
+    margin-bottom: 35px;
+}
+
+.description {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #999;
+    max-width: 480px;
+}
+
+/* 5. Footer */
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #252525;
+    padding-top: 25px;
+    font-size: 11px;
+    color: #777;
+    letter-spacing: 1px;
+}
+
+/* 6. Mobile responsiveness */
+
+@media (max-width: 600px) {
+
+    .container {
+        padding: 25px 6%;
+    }
+
+    header {
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .established {
+        font-size: 9px;
+        text-align: right;
+    }
+
+    h1 {
+        letter-spacing: -3px;
+    }
+
+    footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+}
