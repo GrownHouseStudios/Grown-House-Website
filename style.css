@@ -1,8 +1,18 @@
-/* =================================
+/* ========================================
    GROWN HOUSE STUDIOS
-   Main Stylesheet
-================================= */
+   Main stylesheet
+======================================== */
 
+:root {
+    --background: #0a0a0a;
+    --surface: #111111;
+    --text: #f5f5f0;
+    --muted: #888888;
+    --border: #292929;
+    --accent: #d8ff65;
+
+    --font-main: Arial, Helvetica, sans-serif;
+}
 
 /* RESET */
 
@@ -17,223 +27,363 @@ html {
 }
 
 body {
-    background-color: #0a0a0a;
-    color: #f2f0eb;
-    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    font-family: var(--font-main);
     line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
 }
 
 
-/* NAVIGATION */
+/* ========================================
+   NAVIGATION
+======================================== */
 
 header {
     width: 100%;
-    padding: 30px 8%;
-    border-bottom: 1px solid #222;
+    border-bottom: 1px solid var(--border);
 }
 
 .navbar {
+    max-width: 1400px;
+    margin: auto;
+    padding: 22px 6%;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 30px;
 }
 
 .logo {
-    color: #f2f0eb;
-    text-decoration: none;
-    font-size: 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
     font-weight: 800;
-    letter-spacing: 2px;
+    letter-spacing: 1.5px;
+    line-height: 1.3;
 }
 
-.logo span {
-    font-size: 9px;
-    vertical-align: top;
+.logo img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.logo sup {
+    font-size: 8px;
 }
 
 .nav-links {
     display: flex;
-    gap: 35px;
+    align-items: center;
+    gap: 30px;
 }
 
 .nav-links a {
-    color: #999;
-    text-decoration: none;
-    font-size: 11px;
-    letter-spacing: 1px;
-    transition: color 0.3s ease;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    transition: color 0.25s ease;
 }
 
 .nav-links a:hover {
-    color: white;
+    color: var(--text);
 }
 
 
-/* HERO */
+/* ========================================
+   HERO
+======================================== */
 
 .hero {
-    min-height: 85vh;
-    padding: 120px 12%;
+    min-height: 690px;
+    padding: 140px 10% 120px;
     display: flex;
     flex-direction: column;
     justify-content: center;
+    align-items: flex-start;
+    position: relative;
+    overflow: hidden;
 }
 
-.eyebrow,
-.section-label {
-    color: #777;
-    font-size: 11px;
-    letter-spacing: 3px;
-    margin-bottom: 30px;
+.announcement {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 38px;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px rgba(216, 255, 101, 0.5);
+}
+
+.coming-soon {
+    margin-left: 10px;
+    padding: 5px 9px;
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 9px;
+    letter-spacing: 1.5px;
 }
 
 .hero h1 {
     font-size: clamp(75px, 12vw, 160px);
-    line-height: 0.95;
-    letter-spacing: -8px;
     font-weight: 800;
+    letter-spacing: -9px;
+    line-height: 0.85;
 }
 
 .hero h1 span {
-    color: #777;
+    color: var(--muted);
 }
 
 .hero-description {
-    max-width: 400px;
-    color: #999;
+    max-width: 430px;
+    margin-top: 38px;
+    color: var(--muted);
     font-size: 16px;
-    margin-top: 35px;
+    line-height: 1.8;
 }
 
 .hero-link {
-    color: #f2f0eb;
-    text-decoration: none;
-    font-size: 11px;
-    letter-spacing: 2px;
-    margin-top: 50px;
-    width: fit-content;
-    border-bottom: 1px solid #555;
+    display: inline-block;
+    margin-top: 42px;
     padding-bottom: 8px;
+    border-bottom: 1px solid var(--text);
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.hero-link:hover {
+    color: var(--accent);
+    border-color: var(--accent);
 }
 
 
-/* GENERAL SECTIONS */
+/* ========================================
+   GENERAL SECTIONS
+======================================== */
 
 .section {
-    padding: 120px 12%;
-    border-top: 1px solid #222;
+    padding: 120px 10%;
+    border-top: 1px solid var(--border);
+}
+
+.section-label {
+    margin-bottom: 45px;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 2px;
 }
 
 .section h2 {
-    font-size: clamp(38px, 6vw, 75px);
-    line-height: 1.1;
-    letter-spacing: -3px;
     margin-bottom: 35px;
+    font-size: clamp(42px, 6vw, 76px);
+    font-weight: 700;
+    letter-spacing: -4px;
+    line-height: 1;
 }
 
 
-/* ABOUT */
+/* ========================================
+   ABOUT
+======================================== */
 
 .about {
-    max-width: 1100px;
+    max-width: 1400px;
+    margin: auto;
 }
 
 .about p:not(.section-label) {
-    max-width: 600px;
-    color: #999;
-    font-size: 16px;
-    margin-bottom: 20px;
+    max-width: 620px;
+    margin-bottom: 18px;
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.9;
 }
 
 
-/* DISCIPLINES */
+/* ========================================
+   DISCIPLINES
+======================================== */
+
+.disciplines {
+    background: var(--surface);
+}
 
 .discipline-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
+    gap: 18px;
     margin-top: 70px;
 }
 
 .discipline {
-    padding: 35px 25px;
-    border: 1px solid #292929;
-    min-height: 250px;
-    transition: background 0.3s ease;
+    min-height: 270px;
+    padding: 30px;
+    border: 1px solid var(--border);
+    transition: background 0.3s ease, transform 0.3s ease;
 }
 
 .discipline:hover {
-    background-color: #151515;
+    background: #191919;
+    transform: translateY(-5px);
 }
 
 .discipline span {
-    color: #666;
-    font-size: 12px;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 2px;
 }
 
 .discipline h3 {
-    font-size: 25px;
-    margin-top: 50px;
+    margin-top: 75px;
     margin-bottom: 12px;
+    font-size: 28px;
+    letter-spacing: -1px;
 }
 
 .discipline p {
-    color: #888;
-    font-size: 14px;
+    max-width: 250px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
 }
 
 
-/* CONTACT */
+/* ========================================
+   NEWSLETTER
+======================================== */
 
-.contact h2 {
-    font-size: clamp(55px, 9vw, 110px);
+.newsletter {
+    max-width: 1400px;
+    margin: auto;
 }
 
-.contact p:not(.section-label) {
-    color: #999;
-    max-width: 400px;
-    margin-bottom: 35px;
+.newsletter > p:not(.section-label) {
+    max-width: 480px;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.9;
 }
 
-.contact a {
+.newsletter-placeholder {
     display: inline-block;
-    color: white;
-    text-decoration: none;
-    font-size: 12px;
-    letter-spacing: 2px;
-    border-bottom: 1px solid white;
-    padding-bottom: 8px;
+    margin-top: 35px;
+    padding: 15px 20px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1.5px;
 }
 
 
-/* FOOTER */
+/* ========================================
+   CONTACT
+======================================== */
+
+.contact {
+    background: var(--surface);
+}
+
+.contact > p:not(.section-label) {
+    max-width: 450px;
+    margin-bottom: 35px;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.contact > a {
+    display: inline-block;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--text);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.contact > a:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+
+/* ========================================
+   FOOTER
+======================================== */
 
 footer {
-    padding: 35px 8%;
-    border-top: 1px solid #222;
+    max-width: 1400px;
+    margin: auto;
+    padding: 45px 6%;
     display: flex;
     justify-content: space-between;
-    gap: 20px;
+    align-items: center;
+    gap: 25px;
     flex-wrap: wrap;
 }
 
-footer p {
-    color: #666;
-    font-size: 10px;
-    letter-spacing: 1px;
+.footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.footer-brand img {
+    width: 35px;
+    height: 35px;
+    object-fit: contain;
+}
+
+.footer-brand span,
+footer > p {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+footer > p {
+    color: var(--muted);
 }
 
 
-/* MOBILE RESPONSIVENESS */
+/* ========================================
+   MOBILE RESPONSIVENESS
+======================================== */
 
 @media (max-width: 768px) {
 
-    header {
-        padding: 25px 6%;
+    .navbar {
+        padding: 18px 6%;
+        flex-direction: column;
+        align-items: flex-start;
     }
 
     .nav-links {
-        gap: 15px;
+        width: 100%;
+        gap: 18px;
+        flex-wrap: wrap;
     }
 
     .nav-links a {
@@ -241,27 +391,66 @@ footer p {
     }
 
     .hero {
-        padding: 100px 8%;
-        min-height: 75vh;
+        min-height: 570px;
+        padding: 100px 7%;
     }
 
     .hero h1 {
-        letter-spacing: -4px;
+        font-size: clamp(65px, 15vw, 105px);
+        letter-spacing: -5px;
+    }
+
+    .announcement {
+        flex-wrap: wrap;
+        font-size: 8px;
     }
 
     .section {
-        padding: 90px 8%;
+        padding: 85px 7%;
+    }
+
+    .section h2 {
+        letter-spacing: -2px;
     }
 
     .discipline-grid {
         grid-template-columns: 1fr;
+        gap: 12px;
+        margin-top: 45px;
     }
 
     .discipline {
-        min-height: 200px;
+        min-height: 220px;
+    }
+
+    .discipline h3 {
+        margin-top: 55px;
     }
 
     footer {
+        padding: 35px 7%;
         flex-direction: column;
+        align-items: flex-start;
     }
+}
+
+
+/* ========================================
+   SMALL MOBILE SCREENS
+======================================== */
+
+@media (max-width: 380px) {
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .hero h1 {
+        font-size: 62px;
+    }
+
+    .coming-soon {
+        margin-left: 0;
+    }
+
 }
