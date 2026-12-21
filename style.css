@@ -1,10 +1,7 @@
 /* ========================================
    GROWN HOUSE STUDIOS
-   Independent Creative & Media Company
+   CONSOLIDATED MAIN STYLESHEET
 ======================================== */
-
-
-/* VARIABLES */
 
 :root {
     --background: #0a0a0a;
@@ -14,10 +11,8 @@
     --muted: #888888;
     --border: #292929;
     --accent: #d8ff65;
-
     --font-main: Arial, Helvetica, sans-serif;
 }
-
 
 /* RESET */
 
@@ -82,7 +77,8 @@ img {
     object-fit: contain;
 }
 
-.logo sup {
+.logo sup,
+.footer-brand sup {
     font-size: 8px;
 }
 
@@ -174,11 +170,12 @@ img {
 
 
 /* ========================================
-   GENERAL SECTION STRUCTURE
+   GENERAL SECTIONS
 ======================================== */
 
 .about,
 .divisions,
+.journal,
 .newsletter,
 .contact {
     padding: 115px 10%;
@@ -258,10 +255,9 @@ img {
     align-items: flex-start;
     border: 1px solid var(--border);
     background: transparent;
-    transition:
-        background 0.3s ease,
-        border-color 0.3s ease,
-        transform 0.3s ease;
+    transition: background 0.3s ease,
+                border-color 0.3s ease,
+                transform 0.3s ease;
 }
 
 .division-card:hover {
@@ -289,6 +285,101 @@ img {
     color: var(--muted);
     font-size: 13px;
     line-height: 1.9;
+}
+
+
+/* ========================================
+   JOURNAL
+======================================== */
+
+.journal {
+    background: var(--background);
+}
+
+.journal-intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 50px;
+    margin-bottom: 65px;
+}
+
+.journal-intro h2 {
+    margin-bottom: 0;
+}
+
+.journal-description {
+    max-width: 370px;
+    padding-bottom: 8px;
+}
+
+.journal-description p {
+    margin-bottom: 15px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.journal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.journal-card {
+    min-height: 350px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 1px solid var(--border);
+    transition: background 0.3s ease,
+                border-color 0.3s ease,
+                transform 0.3s ease;
+}
+
+.journal-card:hover {
+    background: var(--surface);
+    border-color: #555555;
+    transform: translateY(-5px);
+}
+
+.journal-number {
+    color: var(--accent);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.journal-card-content {
+    margin-top: 65px;
+}
+
+.journal-category {
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+.journal-card h3 {
+    margin-top: 18px;
+    margin-bottom: 12px;
+    font-size: 25px;
+    line-height: 1.2;
+    letter-spacing: -1px;
+}
+
+.journal-card p {
+    max-width: 280px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.journal-status {
+    margin-top: 30px;
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 1.5px;
 }
 
 
@@ -380,10 +471,6 @@ img {
     letter-spacing: 1.5px;
 }
 
-.footer-brand sup {
-    font-size: 7px;
-}
-
 .footer-bottom {
     display: flex;
     justify-content: space-between;
@@ -400,7 +487,8 @@ img {
 
 @media (max-width: 1000px) {
 
-    .division-grid {
+    .division-grid,
+    .journal-grid {
         grid-template-columns: repeat(2, 1fr);
     }
 
@@ -411,7 +499,6 @@ img {
     .hero h1 {
         letter-spacing: -7px;
     }
-
 }
 
 
@@ -464,6 +551,7 @@ img {
 
     .about,
     .divisions,
+    .journal,
     .newsletter,
     .contact {
         padding: 85px 7%;
@@ -488,10 +576,10 @@ img {
         font-size: 14px;
     }
 
-    .division-grid {
+    .division-grid,
+    .journal-grid {
         grid-template-columns: 1fr;
         gap: 12px;
-        margin-top: 45px;
     }
 
     .division-card {
@@ -503,6 +591,26 @@ img {
         font-size: 24px;
     }
 
+    .journal-intro {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 25px;
+        margin-bottom: 45px;
+    }
+
+    .journal-description {
+        max-width: 100%;
+    }
+
+    .journal-card {
+        min-height: 290px;
+        padding: 25px;
+    }
+
+    .journal-card-content {
+        margin-top: 50px;
+    }
+
     .footer {
         padding: 35px 7%;
     }
@@ -512,7 +620,6 @@ img {
         gap: 12px;
         font-size: 8px;
     }
-
 }
 
 
@@ -540,5 +647,4 @@ img {
         flex-direction: column;
         gap: 8px;
     }
-
 }
